@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 марта</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(145deg, #fef9e7 0%, #fbe9f0 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+        }
+
+        .card-container {
+            width: 650px;
+            height: 500px;
+            cursor: pointer;
+            animation: fadeIn 1.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            border-radius: 100px 20px 100px 20px;
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 100px 20px 100px 20px;
+            padding: 2rem;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 25px 50px -8px rgba(180, 110, 130, 0.3);
+            border: 3px solid white;
+        }
+
+        /* Лицевая сторона */
+        .card-front {
+            background: rgba(255, 250, 240, 0.9);
+            backdrop-filter: blur(4px);
+        }
+
+        .card-front .number-eight {
+            font-size: 7rem;
+            line-height: 1;
+            color: #d48f9b;
+            margin-bottom: -20px;
+            text-shadow: 4px 4px 0 #ffe2e7;
+        }
+
+        .card-front h2 {
+            font-size: 2.8rem;
+            color: #a5516b;
+            margin: 10px 0 5px;
+            font-weight: 400;
+            letter-spacing: 2px;
+        }
+
+        .card-front .sub {
+            color: #b37b8a;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            margin-bottom: 30px;
+            word-break: keep-all;
+        }
+
+        .card-front .flowers-decor {
+            font-size: 2.5rem;
+            margin: 20px 0 10px;
+            animation: shine 2s infinite;
+        }
+
+        @keyframes shine {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; transform: scale(1.1); }
+            100% { opacity: 0.7; }
+        }
+
+        .instruction {
+            color: #d48f9b;
+            font-size: 1.1rem;
+            margin-top: 30px;
+            opacity: 0.8;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        /* Оборотная сторона (поздравление) */
+        .card-back {
+            background: rgba(255, 240, 245, 0.95);
+            backdrop-filter: blur(4px);
+            transform: rotateY(180deg);
+            background-image: radial-gradient(circle at 10px 10px, #ffe2e7 2px, transparent 2px), 
+                              radial-gradient(circle at 30px 30px, #f9acbc 2px, transparent 2px);
+            background-size: 50px 50px;
+        }
+
+        .card-back .wishes {
+            font-size: 1.4rem;
+            color: #3f2d35;
+            font-style: italic;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 25px;
+            border-radius: 80px 0 80px 0;
+            border-left: 4px solid #f9acbc;
+            border-right: 4px solid #f9acbc;
+            width: 80%;
+        }
+
+        .card-back .signature {
+            color: #b38496;
+            font-size: 1.3rem;
+            margin-top: 20px;
+            border-top: 2px dashed #f9acbc;
+            padding-top: 20px;
+            width: 60%;
+        }
+
+        .card-back .small-flowers {
+            font-size: 2rem;
+            margin: 15px 0;
+            animation: shine 3s infinite;
+        }
+
+        .hint {
+            font-size: 0.9rem;
+            color: #b37b8a;
+            margin-top: 20px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="card-container" onclick="flipCard()">
+        <div class="card" id="card">
+            <!-- Лицевая сторона -->
+            <div class="card-front">
+                <div class="number-eight">8</div>
+                <h2>МАРТА</h2>
+                <div class="sub">женский день</div>
+                <div class="flowers-decor">🌷🌷🌷</div>
+                <div class="instruction">
+                    👆 нажми чтобы открыть
+                </div>
+            </div>
+            
+            <!-- Оборотная сторона с поздравлением -->
+            <div class="card-back">
+                <div class="small-flowers">🌸🌺🌸</div>
+                <div class="wishes">
+                    С днем весны, красоты и нежности!<br>
+                    Пусть каждый день будет наполнен улыбками,<br>
+                    цветами и теплом. Оставайся всегда<br>
+                    такой же удивительной и неповторимой!
+                </div>
+                <div class="signature">
+                    ❀ С любовью ❀
+                </div>
+                <div class="hint">
+                    С 8 Марта! 💐
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function flipCard() {
+            const card = document.getElementById('card');
+            card.classList.toggle('flipped');
+        }
+    </script>
+</body>
+</html>
